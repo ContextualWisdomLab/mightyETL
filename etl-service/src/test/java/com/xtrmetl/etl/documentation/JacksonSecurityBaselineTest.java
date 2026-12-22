@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Guards the shared Maven dependency-management boundary against Jackson Databind versions below
- * the selected patched 2.21.5 security baseline.
+ * the selected patched 2.21.10 security baseline.
  */
 class JacksonSecurityBaselineTest {
 
@@ -40,7 +40,7 @@ class JacksonSecurityBaselineTest {
         String pomWithDecoy = """
                 <project>
                   <properties>
-                    <jackson-bom.version>2.21.5</jackson-bom.version>
+                    <jackson-bom.version>2.21.10</jackson-bom.version>
                   </properties>
                   <!-- <artifactId>jackson-bom</artifactId> -->
                   <dependencyManagement>
@@ -60,9 +60,9 @@ class JacksonSecurityBaselineTest {
         Element project = parseProject(pom);
         Element properties = requireDirectChild(project, "properties");
         assertEquals(
-                "2.21.5",
+                "2.21.10",
                 requireDirectChild(properties, "jackson-bom.version").getTextContent().trim(),
-                "Root properties must pin Jackson 2.21.5, the current patched 2.21 LTS baseline"
+                "Root properties must pin Jackson 2.21.10, the current patched 2.21 LTS baseline"
         );
 
         Element dependencyManagement = requireDirectChild(project, "dependencyManagement");
